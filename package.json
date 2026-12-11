@@ -1,0 +1,14 @@
+{
+  "name": "sanjayawatch",
+  "private": true,
+  "license": "Apache-2.0",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "docker:up": "docker compose --env-file .env -f infra/compose.yaml up -d --build",
+    "docker:down": "docker compose --env-file .env -f infra/compose.yaml down",
+    "docker:migrate": "docker compose --env-file .env -f infra/compose.yaml run --rm migrate",
+    "docker:ps": "docker compose --env-file .env -f infra/compose.yaml ps",
+    "docker:logs": "docker compose --env-file .env -f infra/compose.yaml logs -f --tail=200",
+    "docker:dev": "docker compose --env-file .env -f infra/compose.yaml -f infra/compose.dev.yaml up -d --build"
+  }
+}

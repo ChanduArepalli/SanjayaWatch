@@ -1,0 +1,92 @@
+/* SanjayaWatch frosted theme. Layered over the generated theme tokens: surfaces become translucent
+   glass on a soft gradient, and the accent comes from the workspace (see lib/theme/accent.ts, which
+   sets --primary, --ring, --accent, --accent-ink, --glow-*, --orb-* on the app root). */
+
+:root {
+  --radius: 1.75rem;
+  --background: oklch(0.935 0.004 280);
+  --card: oklch(1 0 0 / 0.58);
+  --card-solid: oklch(0.985 0.004 300);
+  --chart-surface: oklch(0.975 0.005 300);
+  --glass-border: oklch(1 0 0 / 0.85);
+  --glass-shadow: 0 18px 40px -24px oklch(0.35 0.06 300 / 0.35);
+  --muted: oklch(0.95 0.006 280 / 0.75);
+  --border: oklch(0.88 0.01 280 / 0.8);
+  --control: oklch(1 0 0 / 0.72);
+  --accent-ink: oklch(0.6 0.16 250);
+  --glow-1: oklch(0.86 0.09 250);
+  --glow-2: oklch(0.84 0.08 310);
+  --orb-light: oklch(0.92 0.06 250);
+  --orb-dark: oklch(0.6 0.16 250);
+}
+
+.dark {
+  --background: oklch(0.16 0.02 280);
+  --card: oklch(1 0 0 / 0.06);
+  --card-solid: oklch(0.22 0.02 280);
+  --chart-surface: oklch(0.2 0.02 280);
+  --glass-border: oklch(1 0 0 / 0.1);
+  --glass-shadow: 0 18px 40px -24px oklch(0 0 0 / 0.6);
+  --muted: oklch(1 0 0 / 0.07);
+  --border: oklch(1 0 0 / 0.1);
+  --control: oklch(1 0 0 / 0.07);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(70% 55% at 12% 108%, var(--glow-1), transparent 70%),
+    radial-gradient(60% 55% at 92% 104%, var(--glow-2), transparent 70%),
+    radial-gradient(45% 35% at 85% -8%, oklch(1 0 0 / 0.5), transparent 70%);
+  background-attachment: fixed;
+}
+
+.dark body {
+  background-image:
+    radial-gradient(70% 55% at 10% 110%, color-mix(in oklch, var(--glow-1) 55%, transparent), transparent 70%),
+    radial-gradient(60% 55% at 95% 105%, color-mix(in oklch, var(--glow-2) 45%, transparent), transparent 70%);
+}
+
+@utility glass {
+  background: var(--card);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(22px) saturate(1.35);
+  -webkit-backdrop-filter: blur(22px) saturate(1.35);
+}
+
+/* Popovers and dialogs sit over content, so they are nearly opaque. */
+@utility glass-strong {
+  background: color-mix(in oklch, var(--card-solid) 92%, transparent);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: 0 24px 60px -20px oklch(0.2 0.04 300 / 0.35);
+  backdrop-filter: blur(28px) saturate(1.4);
+  -webkit-backdrop-filter: blur(28px) saturate(1.4);
+}
+
+/* The logo orb: a soft sphere in the workspace accent. */
+@utility orb {
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, var(--orb-light), var(--orb-dark) 72%);
+  box-shadow:
+    inset -3px -4px 8px oklch(0 0 0 / 0.12),
+    0 8px 20px -6px color-mix(in oklch, var(--orb-dark) 55%, transparent);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --card: oklch(0.99 0.003 300);
+  }
+  .dark {
+    --card: oklch(0.22 0.02 280);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  :root {
+    --card: oklch(0.99 0.003 300);
+  }
+  .dark {
+    --card: oklch(0.22 0.02 280);
+  }
+}

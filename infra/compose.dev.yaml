@@ -1,0 +1,11 @@
+# Local development only — never use on a server (standards 6.14).
+# Publishes the database and cache on 127.0.0.1 so desktop tools can connect.
+services:
+  db:
+    networks: [data, edge]
+    ports:
+      - "127.0.0.1:${DEV_DB_PORT:-5432}:5432"
+  redis:
+    networks: [data, edge]
+    ports:
+      - "127.0.0.1:${DEV_REDIS_PORT:-6379}:6379"

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "./theme-tokens.css";
+@import "./chart-tokens.css";
+@import "./glass-theme.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-card-solid: var(--card-solid);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-ink: var(--accent-ink);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-control: var(--control);
+  --radius-card: var(--radius);
+  --radius-control: 9999px;
+  --font-sans: "Poppins", var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+dialog::backdrop {
+  background: oklch(0.25 0.03 300 / 0.35);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* One consistent dropdown chevron for every <select> (see ui/field.tsx selectChevron).
+   The native arrow varies by OS/browser; we hide it and paint a single muted chevron that
+   follows the current text colour, at a fixed size and position. */
+.select-chevron {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.7rem center;
+  background-size: 0.7rem 0.7rem;
+}
+.select-chevron::-ms-expand {
+  display: none;
+}
+
+/* Conditional-formatting preset tints (see lib/table/conditional.ts). Semi-transparent so they
+   read as a tint over the surface in both light and dark themes. */
+.cf-neutral { background-color: color-mix(in oklch, var(--foreground) 7%, transparent); }
+.cf-info    { background-color: oklch(0.62 0.13 250 / 0.15); }
+.cf-success { background-color: oklch(0.62 0.15 150 / 0.16); }
+.cf-warning { background-color: oklch(0.78 0.15 80 / 0.22); }
+.cf-danger  { background-color: oklch(0.62 0.2 25 / 0.16); }

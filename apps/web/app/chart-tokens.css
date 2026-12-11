@@ -1,0 +1,24 @@
+/* Categorical chart colours, in fixed order. The order is what keeps neighbouring series
+   distinguishable for colour-blind readers — assign slots in order and never reshuffle them.
+   Dark values are the same hues re-stepped for the dark surface. */
+:root {
+  --series-1: oklch(0.5917 0.171 254.79);
+  --series-2: oklch(0.6976 0.1771 44.34);
+  --series-3: oklch(0.6972 0.1351 172.08);
+  --series-4: oklch(0.7794 0.1637 75.94);
+  --series-5: oklch(0.7324 0.1444 355.58);
+  --series-6: oklch(0.5497 0.1797 143.74);
+  --series-7: oklch(0.5374 0.2156 285.78);
+  --series-8: oklch(0.6342 0.2028 24.78);
+}
+
+.dark {
+  --series-1: oklch(0.6362 0.1677 253.62);
+  --series-2: oklch(0.6609 0.1765 43.68);
+  --series-3: oklch(0.652 0.1255 172.72);
+  --series-4: oklch(0.6977 0.1464 74.78);
+  --series-5: oklch(0.6408 0.1919 358.41);
+  --series-6: oklch(0.6469 0.2086 143.78);
+  --series-7: oklch(0.6831 0.1501 289.31);
+  --series-8: oklch(0.6691 0.1703 22.42);
+}
