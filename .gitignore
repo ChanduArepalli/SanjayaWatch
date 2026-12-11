@@ -13,3 +13,17 @@ build/
 *.log
 .DS_Store
 *.tsbuildinfo
+infra/.env
+.env
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.venv/
+infra/.env
+.env
+__pycache__/
+*.pyc
+node_modules/
+.next/
+.venv/
